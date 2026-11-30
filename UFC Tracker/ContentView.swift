@@ -24,15 +24,28 @@ struct ContentView: View {
                 }
             }
             //pulls up navstack and ability to add new player
-            ForEach(players) { player in
-                Text(player.playerName)
-                // prints list of players
+            List {
+                ForEach(players) { player in
+                    Text(player.playerName)
+                    // prints list of players
+                }
+                .onDelete(perform: deletePlayer)
             }
+            // puts everything in a list structure allowing for a swipe delete
         }
-        .padding()
     }
+    
+    func deletePlayer(at offsets: IndexSet) {
+        for index in offsets {
+            let player = players[index]
+            context.delete(player)
+        }
+        try? context.save()
+    }
+    //ChatGPT: "Make me a func that will delete a player object"
+    // deletes player from array holding the list
 }
 
 #Preview {
     ContentView(context: try! ModelContainer(for: Player.self).mainContext) // pulls up context
-   }
+}
