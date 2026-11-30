@@ -6,12 +6,20 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct UFC_TrackerApp: App {
+    private let container: ModelContainer
+
+    init() {
+        container = try! ModelContainer(for: Player.self)
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(context: container.mainContext)
         }
+        .modelContainer(container)
     }
 }
